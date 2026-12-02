@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart Monitoring Server</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">TKJ<span>FLOW</span></div>
+        <div class="nav-links"><a href="index.html">Beranda</a></div>
+    </nav>
+
+    <header class="flow-header">
+        <p class="label">MATERI 03 | MONITORING SERVER</p>
+        <h1>Monitoring Performa <span>Server</span></h1>
+        <p>Memeriksa CPU, RAM, dan penyimpanan untuk mengetahui penyebab server lambat.</p>
+    </header>
+
+    <main class="flow-area">
+        <div class="flow-node" data-detail="Mulai pemeriksaan ketika pengguna melaporkan server lambat atau tidak responsif.">
+            MULAI: Server mengalami perlambatan
+        </div>
+        <div class="flow-node" data-detail="Gunakan perintah top atau htop untuk melihat proses dan penggunaan CPU secara langsung.">
+            Periksa CPU: top / htop
+        </div>
+        <div class="decision flow-node" data-detail="Jika penggunaan CPU sangat tinggi, identifikasi proses yang membebani CPU. Evaluasi proses tersebut dan hentikan hanya jika aman.">
+            Apakah CPU terlalu tinggi?
+            <p>YA ↓ | TIDAK → Lanjut</p>
+        </div>
+        <div class="flow-node" data-detail="Gunakan free -h untuk melihat total, penggunaan, dan sisa RAM dalam format yang mudah dibaca.">
+            Periksa RAM: free -h
+        </div>
+        <div class="decision flow-node" data-detail="Jika RAM hampir habis, periksa aplikasi yang menggunakan banyak memori dan evaluasi kebutuhan RAM server.">
+            Apakah RAM hampir habis?
+            <p>YA ↓ | TIDAK → Lanjut</p>
+        </div>
+        <div class="flow-node" data-detail="Gunakan df -h untuk memeriksa kapasitas dan penggunaan ruang penyimpanan setiap filesystem.">
+            Periksa penyimpanan: df -h
+        </div>
+        <div class="decision flow-node" data-detail="Jika penyimpanan penuh, identifikasi file atau log yang menggunakan ruang besar. Bersihkan file yang tidak diperlukan sesuai prosedur.">
+            Apakah penyimpanan penuh?
+            <p>YA ↓ | TIDAK → Lanjut</p>
+        </div>
+        <div class="flow-node" data-detail="CPU memproses instruksi, RAM menyimpan data sementara yang sedang digunakan, dan penyimpanan menyimpan data. Kekurangan salah satunya dapat menurunkan performa server.">
+            Analisis CPU, RAM, dan penyimpanan
+        </div>
+        <div class="flow-node" data-detail="Lakukan tindakan sesuai penyebab: evaluasi proses, optimalkan aplikasi, bebaskan ruang penyimpanan, atau tingkatkan kapasitas jika diperlukan.">
+            Tangani penyebab overload
+        </div>
+        <div class="flow-node" data-detail="Ulangi pemeriksaan CPU, RAM, dan penyimpanan. Pastikan performa server kembali normal.">
+            SELESAI: Periksa ulang performa
+        </div>
+
+        <div class="detail-box" id="detailBox">
+            <h3>Penjelasan Langkah</h3>
+            <p>Klik salah satu kotak flowchart untuk membaca penjelasannya.</p>
+        </div>
+
+        <div class="parameter">
+            <h3>Perintah Monitoring</h3>
+            <p>top — memantau proses dan CPU</p>
+            <p>htop — monitoring interaktif</p>
+            <p>free -h — memeriksa RAM</p>
+            <p>df -h — memeriksa penyimpanan</p>
+        </div>
+
+        <a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

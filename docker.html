@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart Docker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">TKJ<span>FLOW</span></div>
+        <div class="nav-links"><a href="index.html">Beranda</a></div>
+    </nav>
+
+    <header class="flow-header">
+        <p class="label">MATERI 04 | CONTAINERISASI</p>
+        <h1>Containerisasi <span>Docker</span></h1>
+        <p>Memahami proses menjalankan aplikasi web menggunakan container.</p>
+    </header>
+
+    <main class="flow-area">
+        <div class="flow-node" data-detail="Containerisasi adalah metode menjalankan aplikasi dalam lingkungan terisolasi yang disebut container.">
+            MULAI: Menyiapkan aplikasi web
+        </div>
+        <div class="flow-node" data-detail="Dockerfile berisi instruksi untuk membangun Docker Image, seperti menentukan image dasar, menyalin file, dan mengatur perintah aplikasi.">
+            Buat Dockerfile
+        </div>
+        <div class="flow-node" data-detail="Docker Image adalah template berisi aplikasi dan kebutuhan pendukungnya. Image digunakan untuk membuat container.">
+            Bangun Docker Image
+        </div>
+        <div class="decision flow-node" data-detail="Periksa apakah image berhasil dibuat. Jika gagal, periksa instruksi Dockerfile dan proses build.">
+            Apakah Image berhasil dibuat?
+            <p>YA ↓ | TIDAK → Periksa Dockerfile</p>
+        </div>
+        <div class="flow-node" data-detail="Docker Container adalah instance yang berjalan dari Docker Image. Container dapat menjalankan aplikasi secara terisolasi.">
+            Jalankan Docker Container
+        </div>
+        <div class="flow-node" data-detail="Contoh menjalankan web server Nginx: docker run -d -p 8080:80 --name web nginx. Perintah ini menjalankan container Nginx dan menghubungkan port 8080 host ke port 80 container.">
+            Jalankan web server
+        </div>
+        <div class="flow-node" data-detail="Docker Volume digunakan untuk menyimpan data agar tetap tersedia meskipun container dihapus atau dibuat ulang.">
+            Atur Docker Volume
+        </div>
+        <div class="decision flow-node" data-detail="Jika tersedia pembaruan image atau aplikasi, lakukan pembaruan dan buat container menggunakan image terbaru sesuai prosedur.">
+            Apakah ada pembaruan?
+            <p>YA ↓ | TIDAK → Tetap berjalan</p>
+        </div>
+        <div class="flow-node" data-detail="Perbarui image secara berkala untuk mendapatkan perbaikan bug, keamanan, dan fitur terbaru. Uji pembaruan sebelum diterapkan.">
+            Perbarui Image dan Container
+        </div>
+        <div class="flow-node" data-detail="Docker umumnya berbagi kernel sistem host, sedangkan Virtual Machine menjalankan sistem operasi tamu sendiri. Karena itu container biasanya lebih ringan.">
+            SELESAI: Aplikasi berjalan
+        </div>
+
+        <div class="detail-box" id="detailBox">
+            <h3>Penjelasan Langkah</h3>
+            <p>Klik salah satu kotak flowchart untuk membaca penjelasannya.</p>
+        </div>
+
+        <div class="parameter">
+            <h3>Istilah dan Perintah Docker</h3>
+            <p>Dockerfile — instruksi pembuatan image</p>
+            <p>Image — template aplikasi</p>
+            <p>Container — aplikasi yang dijalankan</p>
+            <p>Volume — penyimpanan data persisten</p>
+            <p>docker build -t webku .</p>
+            <p>docker run -d -p 8080:80 --name web nginx</p>
+        </div>
+
+        <a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

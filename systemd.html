@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart systemd</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">TKJ<span>FLOW</span></div>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+        </div>
+    </nav>
+
+    <header class="flow-header">
+        <p class="label">MATERI 02 | MANAJEMEN LAYANAN</p>
+        <h1>Manajemen Layanan <span>systemd</span></h1>
+        <p>Memahami pengelolaan layanan server Linux menggunakan systemctl dan journalctl.</p>
+    </header>
+
+    <main class="flow-area">
+        <div class="flow-node" data-detail="systemd adalah sistem pengelola layanan dan proses pada Linux. systemd membantu menjalankan layanan seperti Apache2, MariaDB, BIND9, dan SSH.">
+            MULAI: Sistem Linux berjalan
+        </div>
+        <div class="flow-node" data-detail="Pilih layanan yang ingin dikelola. Contohnya Apache2, MariaDB, BIND9, atau SSH.">
+            Pilih layanan server
+        </div>
+        <div class="flow-node" data-detail="Gunakan systemctl start nama-layanan untuk menjalankan layanan.">
+            Jalankan layanan: systemctl start
+        </div>
+        <div class="flow-node" data-detail="Gunakan systemctl status nama-layanan untuk memeriksa apakah layanan aktif atau gagal.">
+            Periksa status: systemctl status
+        </div>
+        <div class="decision flow-node" data-detail="Jika layanan aktif, lanjutkan pengaturan otomatis. Jika belum aktif, periksa konfigurasi dan log layanan.">
+            Apakah layanan aktif?
+            <p>YA ↓ | TIDAK → Periksa log</p>
+        </div>
+        <div class="flow-node" data-detail="Perintah stop menghentikan layanan. restart menghentikan lalu menjalankan ulang. reload memuat ulang konfigurasi tanpa memulai ulang seluruh layanan jika didukung.">
+            Kelola layanan: stop / restart / reload
+        </div>
+        <div class="flow-node" data-detail="Gunakan journalctl -u nama-layanan untuk melihat catatan aktivitas dan pesan kesalahan layanan.">
+            Periksa log: journalctl
+        </div>
+        <div class="flow-node" data-detail="Gunakan systemctl enable nama-layanan agar layanan otomatis dijalankan saat sistem booting. Enable berbeda dari start: enable mengatur otomatis saat boot, sedangkan start menjalankan sekarang.">
+            Atur otomatis: systemctl enable
+        </div>
+        <div class="flow-node" data-detail="Selesai. Periksa kembali status layanan dan pastikan layanan berjalan sesuai kebutuhan.">
+            SELESAI: Layanan terkelola
+        </div>
+
+        <div class="detail-box" id="detailBox">
+            <h3>Penjelasan Langkah</h3>
+            <p>Klik salah satu kotak flowchart untuk membaca penjelasannya.</p>
+        </div>
+
+        <div class="parameter">
+            <h3>Perintah Penting</h3>
+            <p>systemctl start apache2</p>
+            <p>systemctl stop apache2</p>
+            <p>systemctl restart apache2</p>
+            <p>systemctl reload apache2</p>
+            <p>systemctl enable apache2</p>
+            <p>systemctl status apache2</p>
+            <p>journalctl -u apache2</p>
+        </div>
+
+        <a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

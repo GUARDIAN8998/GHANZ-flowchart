@@ -4,84 +4,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TKJ Flowchart Learning</title>
+    <title>TKJ FLOW - Pembelajaran TKJ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="logo">TKJ<span>FLOW</span></div>
         <div class="nav-links">
-            <a href="#home">Beranda</a>
+            <a href="#beranda">Beranda</a>
             <a href="#materi">Materi</a>
             <a href="#tentang">Tentang</a>
         </div>
     </nav>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="label">PEMBELAJARAN TEKNIK KOMPUTER JARINGAN</p>
-            <h1>Belajar TKJ Jadi Lebih <span>Mudah!</span></h1>
-            <p class="description">
-                Pelajari berbagai materi TKJ melalui flowchart
-                interaktif yang mudah dipahami.
-            </p>
-            <a href="flowchart.html" class="card-btn">Jelajahi Materi</a>
-        </div>
-    </section>
-
-    <!-- MATERI -->
-    <section class="materi" id="materi">
-        <h2>Daftar Materi</h2>
-        <p class="subtitle">Pilih materi yang ingin kamu pelajari.</p>
-
-        <div class="card-container">
-            <div class="card">
-                <div class="card-icon">🛡️</div>
-                <h3>Keamanan Server</h3>
-                <p>Belajar perlindungan server menggunakan Fail2ban.</p>
-                <a href="#" class="card-btn">Pelajari →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">⚙️</div>
-                <h3>Manajemen Layanan</h3>
-                <p>Memahami pengelolaan layanan menggunakan systemd.</p>
-                <a href="#" class="card-btn">Segera hadir</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">📊</div>
-                <h3>Monitoring Server</h3>
-                <p>Mempelajari pemeriksaan performa server.</p>
-                <a href="#" class="card-btn">Segera hadir</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🐳</div>
-                <h3>Containerisasi</h3>
-                <p>Mengenal containerisasi aplikasi menggunakan Docker.</p>
-                <a href="#" class="card-btn">Segera hadir</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- TENTANG -->
-    <section class="tentang" id="tentang">
-        <h2>Tentang Website</h2>
+    <header class="hero" id="beranda">
+        <p class="label">MEDIA PEMBELAJARAN TKJ</p>
+        <h1>Belajar Jaringan dengan <span>Flowchart</span></h1>
         <p>
-            TKJ Flowchart Learning merupakan media pembelajaran
-            untuk memahami materi Teknik Komputer dan Jaringan
-            melalui visualisasi flowchart.
+            Pelajari keamanan server, manajemen layanan,
+            monitoring, dan containerisasi melalui flowchart
+            interaktif yang mudah dipahami.
         </p>
-    </section>
+        <a href="#materi" class="back-btn">Mulai Belajar ↓</a>
+    </header>
+
+    <main>
+        <section class="materials" id="materi">
+            <div class="section-title">
+                <p class="label">DAFTAR PEMBELAJARAN</p>
+                <h2>Materi <span>TKJ</span></h2>
+                <p>Pilih materi untuk melihat flowchart dan penjelasannya.</p>
+            </div>
+
+            <div class="card-container">
+
+                <div class="material-card">
+                    <div class="card-number">01</div>
+                    <h3>Keamanan Server</h3>
+                    <p>
+                        Mempelajari Fail2ban, brute force,
+                        perlindungan SSH, dan pemblokiran IP.
+                    </p>
+                    <a href="flowchart.html">Pelajari Materi →</a>
+                </div>
+
+                <div class="material-card">
+                    <div class="card-number">02</div>
+                    <h3>Manajemen Layanan</h3>
+                    <p>
+                        Mempelajari systemd, systemctl,
+                        pengelolaan layanan, dan journalctl.
+                    </p>
+                    <a href="systemd.html">Pelajari Materi →</a>
+                </div>
+
+                <div class="material-card">
+                    <div class="card-number">03</div>
+                    <h3>Monitoring Server</h3>
+                    <p>
+                        Mempelajari penggunaan CPU, RAM,
+                        penyimpanan, dan penanganan overload.
+                    </p>
+                    <a href="monitoring.html">Pelajari Materi →</a>
+                </div>
+
+                <div class="material-card">
+                    <div class="card-number">04</div>
+                    <h3>Containerisasi Docker</h3>
+                    <p>
+                        Mempelajari Docker Image, Container,
+                        Dockerfile, Volume, dan web server.
+                    </p>
+                    <a href="docker.html">Pelajari Materi →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="tentang">
+            <p class="label">TENTANG WEBSITE</p>
+            <h2>Belajar Lebih <span>Mudah</span></h2>
+            <p>
+                TKJ FLOW merupakan media pembelajaran
+                yang menyajikan materi teknologi komputer
+                dan jaringan dalam bentuk flowchart interaktif.
+                Setiap langkah dapat diklik untuk melihat
+                penjelasan lebih lanjut.
+            </p>
+        </section>
+    </main>
 
     <footer>
-        © 2026 TKJ Flowchart Learning
+        <p>© 2026 TKJ FLOW | Media Pembelajaran TKJ</p>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>
