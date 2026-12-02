@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart Fail2ban</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TKJ<span>FLOW</span></div>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="#alur">Flowchart</a>
+        </div>
+    </nav>
+
+    <header class="flow-header">
+        <p class="label">MATERI 01 • KEAMANAN SERVER</p>
+        <h1>Konfigurasi <span>Fail2ban</span></h1>
+        <p>
+            Pelajari langkah-langkah mengamankan server
+            dari percobaan login SSH berulang.
+        </p>
+    </header>
+
+    <main class="flow-area" id="alur">
+
+        <div class="flow-info">
+            <h2>Alur Konfigurasi</h2>
+            <p>Klik setiap kotak untuk membaca penjelasannya.</p>
+        </div>
+
+        <div class="flow-node start">
+            <span>MULAI</span>
+            <p>Memulai pemeriksaan keamanan server</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Brute force adalah percobaan menebak kata sandi dengan mencoba banyak kemungkinan secara berulang. Fail2ban membantu mendeteksi percobaan login mencurigakan melalui log dan menerapkan pemblokiran sesuai aturan.">
+            <small>LANGKAH 1</small>
+            <h3>Identifikasi Masalah</h3>
+            <p>Terdapat percobaan login SSH berulang.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Perbarui daftar paket Debian agar informasi paket yang tersedia menjadi terbaru. Perintah: sudo apt update">
+            <small>LANGKAH 2</small>
+            <h3>Perbarui Paket</h3>
+            <p>Menyiapkan sistem sebelum instalasi.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Instal Fail2ban menggunakan perintah: sudo apt install fail2ban -y.">
+            <small>LANGKAH 3</small>
+            <h3>Instal Fail2ban</h3>
+            <p>Memasang layanan keamanan server.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="decision">
+            <h3>Instalasi berhasil?</h3>
+            <p>Periksa hasil pemasangan paket.</p>
+            <div class="decision-options">
+                <span class="yes">YA ↓</span>
+                <span class="no">TIDAK ↺</span>
+            </div>
+            <p class="decision-help">Jika gagal, periksa koneksi dan repositori paket, kemudian ulangi instalasi.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Buat konfigurasi lokal dengan perintah: sudo nano /etc/fail2ban/jail.local. Aktifkan jail SSH menggunakan [sshd] dan enabled = true. Contoh nilai: maxretry = 3, findtime = 10m, bantime = 10m.">
+            <small>LANGKAH 4</small>
+            <h3>Konfigurasi Perlindungan SSH</h3>
+            <p>Mengaktifkan aturan keamanan SSH.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Jalankan perintah sudo systemctl enable --now fail2ban. Perintah ini mengaktifkan layanan agar berjalan otomatis saat booting sekaligus menjalankannya sekarang.">
+            <small>LANGKAH 5</small>
+            <h3>Aktifkan Fail2ban</h3>
+            <p>Menjalankan dan mengaktifkan layanan.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Periksa status dengan sudo systemctl status fail2ban. Kemudian periksa daftar jail menggunakan sudo fail2ban-client status dan status SSH menggunakan sudo fail2ban-client status sshd.">
+            <small>LANGKAH 6</small>
+            <h3>Periksa Status Layanan</h3>
+            <p>Memastikan Fail2ban dan SSH jail aktif.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="decision">
+            <h3>Perlindungan SSH aktif?</h3>
+            <p>Pastikan jail SSH sudah berjalan.</p>
+            <div class="decision-options">
+                <span class="yes">YA ↓</span>
+                <span class="no">TIDAK ↺</span>
+            </div>
+            <p class="decision-help">Jika belum, periksa konfigurasi dan log layanan.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node" data-detail="Gunakan sudo fail2ban-client status sshd untuk melihat status jail SSH dan daftar alamat IP yang diblokir pada bagian Banned IP list.">
+            <small>LANGKAH 7</small>
+            <h3>Periksa IP yang Diblokir</h3>
+            <p>Memantau alamat IP mencurigakan.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-node end">
+            <span>SELESAI</span>
+            <p>Perlindungan SSH berhasil dikonfigurasi.</p>
+        </div>
+
+        <div class="detail-box" id="detailBox">
+            <h3>Penjelasan Langkah</h3>
+            <p>Klik salah satu kotak flowchart untuk melihat detailnya di sini.</p>
+        </div>
+
+        <div class="parameter">
+            <h2>Parameter Penting Fail2ban</h2>
+
+            <div class="parameter-card">
+                <h3>maxretry</h3>
+                <p>Jumlah percobaan login gagal sebelum IP diblokir.</p>
+            </div>
+
+            <div class="parameter-card">
+                <h3>findtime</h3>
+                <p>Rentang waktu untuk menghitung percobaan gagal.</p>
+            </div>
+
+            <div class="parameter-card">
+                <h3>bantime</h3>
+                <p>Durasi pemblokiran alamat IP.</p>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn back-btn">← Kembali ke Beranda</a>
+
+    </main>
+
+    <footer>
+        © 2026 TKJ Flowchart Learning
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

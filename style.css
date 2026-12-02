@@ -1,0 +1,357 @@
+
+/* PENGATURAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #101c30;
+    border-bottom: 1px solid #24364e;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #42d6d0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b8c7da;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #42d6d0;
+}
+
+/* HERO */
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #101c30, #12334b);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.label {
+    color: #42d6d0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 55px);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #42d6d0;
+}
+
+.description {
+    color: #b8c7da;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #42d6d0;
+    color: #0b1220;
+    padding: 13px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #75eee5;
+}
+
+/* MATERI */
+.materi {
+    padding: 65px 8%;
+}
+
+.materi h2,
+.tentang h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a9bad0;
+    margin-bottom: 30px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #15243a;
+    border: 1px solid #2b405a;
+    border-radius: 13px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #42d6d0;
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #a9bad0;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card-btn {
+    color: #42d6d0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* TENTANG */
+.tentang {
+    background: #101c30;
+    padding: 55px 8%;
+}
+
+.tentang p {
+    max-width: 700px;
+    color: #a9bad0;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8294aa;
+    border-top: 1px solid #24364e;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 55px 7%;
+    }
+}
+
+
+/* HALAMAN FLOWCHART */
+
+.flow-header {
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(120deg, #101c30, #12334b);
+}
+
+.flow-header h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.flow-header h1 span {
+    color: #42d6d0;
+}
+
+.flow-header p {
+    color: #a9bad0;
+}
+
+.flow-area {
+    max-width: 800px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.flow-info {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.flow-info p {
+    color: #a9bad0;
+}
+
+.flow-node {
+    background: #15243a;
+    border: 1px solid #38516e;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flow-node:hover {
+    border-color: #42d6d0;
+    transform: scale(1.02);
+}
+
+.flow-node small {
+    color: #42d6d0;
+    font-weight: bold;
+}
+
+.flow-node h3 {
+    margin: 8px 0;
+}
+
+.flow-node p {
+    color: #a9bad0;
+}
+
+.flow-node.start,
+.flow-node.end {
+    max-width: 350px;
+    margin: auto;
+    border-color: #56d69a;
+    background: #12352f;
+    border-radius: 50px;
+}
+
+.flow-node.start span,
+.flow-node.end span {
+    color: #56d69a;
+    font-weight: bold;
+}
+
+.arrow {
+    text-align: center;
+    font-size: 30px;
+    color: #42d6d0;
+    padding: 10px;
+}
+
+.decision {
+    background: #392f1b;
+    border: 2px solid #ffd166;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.decision-options {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 18px 0;
+    font-weight: bold;
+}
+
+.yes {
+    color: #56d69a;
+}
+
+.no {
+    color: #ff7777;
+}
+
+.decision-help {
+    font-size: 13px;
+    color: #e8dfbd;
+}
+
+.detail-box {
+    background: #101c30;
+    border: 1px solid #42d6d0;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 35px;
+    min-height: 120px;
+}
+
+.detail-box h3 {
+    color: #42d6d0;
+    margin-bottom: 10px;
+}
+
+.detail-box p {
+    color: #c0cede;
+    line-height: 1.7;
+}
+
+.parameter {
+    margin-top: 40px;
+}
+
+.parameter h2 {
+    margin-bottom: 20px;
+}
+
+.parameter-card {
+    padding: 18px;
+    background: #15243a;
+    border: 1px solid #2b405a;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.parameter-card h3 {
+    color: #42d6d0;
+}
+
+.parameter-card p {
+    color: #a9bad0;
+    margin-top: 5px;
+}
+
+.back-btn {
+    margin-top: 30px;
+}
