@@ -355,3 +355,183 @@ footer {
 .back-btn {
     margin-top: 30px;
 }
+
+/* ===== PERBAIKAN TAMPILAN HALAMAN UTAMA ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1220;
+    color: #f8fafc;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b1220;
+}
+
+.logo {
+    color: #40d9d0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    min-height: 430px;
+    padding: 70px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #101d32, #12344b);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.hero a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 22px;
+    background: #36d6cf;
+    color: #071421;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* DAFTAR MATERI */
+.materials {
+    padding: 65px 8%;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-title p {
+    color: #bdc9d8;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.material-card {
+    background: #172438;
+    border: 1px solid #2b4059;
+    border-radius: 14px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.material-card:hover {
+    transform: translateY(-5px);
+    border-color: #40d9d0;
+}
+
+.card-number {
+    color: #40d9d0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.material-card h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.material-card p {
+    color: #c4cfdd;
+    line-height: 1.6;
+}
+
+.material-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #40d9d0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.material-card a:hover {
+    text-decoration: underline;
+}
+
+/* TENTANG WEBSITE */
+.about {
+    padding: 55px 8%;
+    background: #111d30;
+}
+
+.about h2 {
+    font-size: 30px;
+}
+
+.about p {
+    color: #c4cfdd;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #aab8c9;
+    background: #080e19;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 18px 6%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
